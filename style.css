@@ -1,0 +1,1592 @@
+@charset "UTF-8";
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  transition: all 0.25s ease !important;
+  font-family: myfont, "Trebuchet MS", "Lucida Sans Unicode", "Lucida Grande", "Lucida Sans", Arial, sans-serif;
+  font-size: 20px;
+}
+@font-face {
+  font-family: myfont;
+  src: url(BBardyBd.ttf);
+}
+* textarea {
+  padding: 5px;
+}
+* input {
+  padding: 0px 5px;
+}
+
+body {
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  /* auth modals (اگر قبلاً init-back/init-popup داری ممکن است تکراری شود) */
+}
+body ::-webkit-scrollbar {
+  display: none;
+}
+body .overlay {
+  display: flex;
+  width: 100% !important;
+  height: 100% !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  transition: 0.4s;
+  z-index: -1;
+}
+body .overlay-open {
+  -webkit-backdrop-filter: blur(10px);
+          backdrop-filter: blur(10px);
+  z-index: 999 !important;
+}
+body .logopen {
+  right: 0 !important;
+  z-index: 1000 !important;
+  transition: 0.4s;
+}
+body main {
+  width: 100%;
+  height: 100%;
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+  max-width: 1600px !important;
+  /* overlay */
+  /* تصویر بزرگ */
+  /* کلاس فعال برای نمایش */
+}
+body main #setting {
+  width: 100%;
+  height: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: -100;
+  opacity: 0;
+  transition: all 0.4s ease;
+  -webkit-backdrop-filter: blur(10px);
+          backdrop-filter: blur(10px);
+}
+body main #setting.active {
+  z-index: 999;
+  opacity: 1;
+  background-color: rgba(255, 255, 255, 0.4);
+}
+body main #setting.active #box {
+  transform: translateY(0);
+  opacity: 1;
+}
+body main #setting #box {
+  width: 400px;
+  border-radius: 10px;
+  border: 2px solid #5d86ff;
+  padding: 10px;
+  transform: translateY(-100px);
+  opacity: 0;
+  scale: 1.2;
+  position: relative;
+  background-color: rgba(255, 255, 255, 0.652);
+}
+@media screen and (min-width: 360px) and (max-width: 384px) {
+  body main #setting #box {
+    width: 280px;
+  }
+}
+@media screen and (min-width: 384px) and (max-width: 499px) {
+  body main #setting #box {
+    width: 300px;
+  }
+}
+body main #setting #box h1 {
+  text-align: center;
+  font-size: 25px;
+  margin-bottom: 20px;
+}
+body main #setting #box h1 span {
+  font-size: 25px;
+}
+body main #setting #box input[type=text] {
+  width: 100%;
+  outline: none;
+  margin-bottom: 20px;
+  border-radius: 5px;
+  border: 1px solid rgb(150, 150, 150);
+  padding-right: 10px;
+  background-color: transparent;
+}
+body main #setting #box .pic_pick {
+  width: 100%;
+  height: 60px;
+  display: flex;
+  margin-top: 20px;
+}
+body main #setting #box .pic_pick div {
+  width: 50%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+body main #setting #box .pic_pick div img {
+  width: 80px;
+  border-radius: 50%;
+  border: 1px solid rgb(150, 150, 150);
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+body main #setting #box .pic_pick div.selected img {
+  transform: scale(1.1);
+  border: 2px solid #297edf;
+  box-shadow: 0 0 10px #297edf;
+}
+body main #setting #box .dark_text {
+  margin-top: 40px;
+}
+body main #setting #box #save_setting {
+  width: 100%;
+  margin-top: 10px;
+  border: 2px solid rgb(39, 90, 243);
+  background-color: #5d86ff;
+  color: white;
+  outline: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+body main #setting #box #save_setting:active {
+  transform: scale(0.98);
+}
+body main #logs {
+  width: 20%;
+  height: 100%;
+  border-radius: 10px;
+  border: 1px solid rgb(150, 150, 150);
+  overflow-y: scroll;
+  padding: 10px;
+  transition: 0.4s;
+}
+@media screen and (min-width: 1150px) and (max-width: 1400px) {
+  body main #logs {
+    width: 30%;
+  }
+}
+@media screen and (max-width: 1150px) {
+  body main #logs {
+    position: absolute;
+    top: 0;
+    right: -100%;
+    width: 300px;
+    background-color: white;
+    border: none;
+    z-index: 100;
+    box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.074);
+  }
+}
+body main #logs .counts {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+body main #logs .items {
+  width: 100%;
+  border: 1px solid rgb(150, 150, 150);
+  border-radius: 5px;
+  cursor: pointer;
+  transition: 0.2s;
+  margin: 10px 0px;
+  text-transform: capitalize;
+}
+body main #logs .items:hover {
+  box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.164);
+}
+body main #logs .items .id_namad {
+  width: 100%;
+  height: 40%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0px 5px;
+}
+body main #logs .items .id_namad > span:nth-of-type(1) {
+  width: 70%;
+  display: flex;
+  font-size: 18px;
+}
+body main #logs .items .id_namad > span:nth-of-type(2) {
+  width: 30%;
+  display: flex;
+  justify-content: left;
+  align-items: center;
+  color: #5d86ff;
+  font-size: 18px;
+  padding-left: 5px;
+}
+body main #logs .items .spcf {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 60%;
+  padding: 5px;
+}
+body main #logs .items .spcf div:nth-of-type(2) {
+  width: 25%;
+  height: 30px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 5px;
+  gap: 5px;
+}
+body main #logs .items .spcf div:nth-of-type(2) .bi-trash3 {
+  width: 30px;
+  height: 30px;
+  color: white;
+  background-color: rgb(255, 114, 114);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 5px;
+}
+body main #logs .items .spcf div:nth-of-type(2) .bi-pencil-square {
+  width: 30px;
+  height: 30px;
+  color: white;
+  background-color: #5d86ff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 5px;
+}
+body main #logs .items .spcf div:nth-of-type(2) .bi-check-square {
+  width: 30px;
+  height: 30px;
+  color: white;
+  background-color: #56D18B;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 5px;
+}
+body main #logs .items .spcf div:nth-of-type(1) {
+  width: 75%;
+  height: 100%;
+  display: flex;
+  justify-content: right;
+  align-items: right;
+  padding-left: 5px;
+}
+body main #logs .items .spcf div:nth-of-type(1) span {
+  font-size: 18px;
+}
+body main #form {
+  width: 60%;
+  height: 100%;
+  border-radius: 10px;
+  border: 1px solid rgb(150, 150, 150);
+  overflow-y: scroll;
+  overflow-x: hidden;
+  padding: 0px 10px 0px 10px;
+}
+@media screen and (min-width: 500px) and (max-width: 576px) {
+  body main #form {
+    width: 100%;
+  }
+}
+@media screen and (min-width: 576px) and (max-width: 1400px) {
+  body main #form {
+    width: 90%;
+  }
+}
+@media screen and (min-width: 360px) and (max-width: 499px) {
+  body main #form {
+    width: 95%;
+  }
+}
+body main #form header {
+  width: 100%;
+  height: 90px;
+  border-bottom: 1px solid rgb(150, 150, 150);
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: right;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  left: 0;
+  background: #fff;
+  z-index: 100;
+}
+@media screen and (max-width: 776px) {
+  body main #form header {
+    height: auto;
+    flex-wrap: wrap;
+  }
+}
+@media screen and (min-width: 777px) and (max-width: 1600px) {
+  body main #form header {
+    height: auto;
+  }
+}
+body main #form header #toggle {
+  cursor: pointer;
+}
+body main #form header #toggle i {
+  font-size: 30px;
+}
+@media screen and (min-width: 1150px) {
+  body main #form header #toggle {
+    display: none;
+  }
+}
+body main #form header .profile {
+  width: 80px;
+  height: 100%;
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+body main #form header .profile img {
+  width: 80px;
+  border: 1px solid rgb(150, 150, 150);
+  border-radius: 50%;
+  cursor: pointer;
+}
+body main #form header .name {
+  padding-right: 10px;
+  width: 12%;
+  height: 100%;
+  display: flex;
+  justify-content: right;
+  align-items: center;
+  margin-bottom: 10px;
+}
+body main #form header .message {
+  width: 60%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  background-color: #F2FDF5;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  overflow: hidden;
+  border: 2px solid #2D8B34;
+  padding: 5px;
+  text-align: center;
+}
+@media screen and (max-width: 776px) {
+  body main #form header .message {
+    width: 100%;
+    order: 2;
+  }
+}
+@media screen and (min-width: 776px) and (max-width: 1050px) {
+  body main #form header .message {
+    margin-top: 5px;
+  }
+}
+body main #form header .message .animation {
+  animation: message_show 1.5s ease-in-out;
+}
+body main #form header .message span {
+  font-size: 25px;
+  color: #2D8B34;
+}
+@keyframes message_show {
+  0% {
+    transform: translateY(150px);
+  }
+  90% {
+    transform: translateY(-2px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+body main #form header .date {
+  width: 20%;
+  height: 100%;
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: start;
+  align-items: flex-end;
+  flex-direction: column;
+}
+@media screen and (min-width: 0px) and (max-width: 538px) {
+  body main #form header .date {
+    width: 63%;
+  }
+}
+@media screen and (min-width: 539px) and (max-width: 600px) {
+  body main #form header .date {
+    width: 65%;
+  }
+}
+@media screen and (min-width: 601px) and (max-width: 655px) {
+  body main #form header .date {
+    width: 66%;
+  }
+}
+@media screen and (min-width: 655px) and (max-width: 736px) {
+  body main #form header .date {
+    width: 68%;
+  }
+}
+@media screen and (min-width: 737px) and (max-width: 776px) {
+  body main #form header .date {
+    width: 70%;
+  }
+}
+@media screen and (min-width: 384px) and (max-width: 499px) {
+  body main #form header .date {
+    width: 54%;
+  }
+}
+@media screen and (min-width: 360px) and (max-width: 384px) {
+  body main #form header .date {
+    width: 51%;
+  }
+}
+body main #form header .date div {
+  width: 100%;
+  height: 33.33%;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+body main #form header .date h3,
+body main #form header .date h4,
+body main #form header .date h5 {
+  font-size: 20px;
+}
+body main #form #firstrow {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+}
+@media screen and (max-width: 768px) {
+  body main #form #firstrow {
+    gap: 20px;
+  }
+}
+body main #form #firstrow #namad {
+  width: 30%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+@media screen and (max-width: 768px) {
+  body main #form #firstrow #namad {
+    width: 100%;
+  }
+}
+body main #form #firstrow #namad div:nth-of-type(1) {
+  width: 30%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+body main #form #firstrow #namad div:nth-of-type(1) span {
+  display: flex;
+  width: 100%;
+}
+body main #form #firstrow #namad div:nth-of-type(2) {
+  width: 70%;
+  height: 100%;
+}
+body main #form #firstrow #namad div:nth-of-type(2) input {
+  width: 100%;
+  height: 100%;
+  outline: none;
+  border: 1px solid rgb(150, 150, 150);
+  border-radius: 5px;
+}
+body main #form #firstrow #date {
+  width: 40%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+@media screen and (max-width: 768px) {
+  body main #form #firstrow #date {
+    width: 100%;
+  }
+}
+body main #form #firstrow #date div:nth-of-type(1) {
+  width: 50%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+@media screen and (max-width: 768px) {
+  body main #form #firstrow #date div:nth-of-type(1) {
+    width: 30%;
+    justify-content: start;
+  }
+}
+@media screen and (min-width: 360px) and (max-width: 499px) {
+  body main #form #firstrow #date div:nth-of-type(1) span {
+    font-size: 18px;
+  }
+}
+body main #form #firstrow #date div:nth-of-type(2) {
+  width: 50%;
+  height: 100%;
+}
+@media screen and (max-width: 768px) {
+  body main #form #firstrow #date div:nth-of-type(2) {
+    width: 70%;
+  }
+}
+body main #form #firstrow #date div:nth-of-type(2) input {
+  width: 100%;
+  height: 100%;
+  outline: none;
+  border: 1px solid rgb(150, 150, 150);
+  border-radius: 5px;
+}
+body main #form #firstrow #time {
+  width: 30%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+@media screen and (max-width: 768px) {
+  body main #form #firstrow #time {
+    width: 100%;
+  }
+}
+body main #form #firstrow #time div:nth-of-type(1) {
+  width: 40%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+@media screen and (max-width: 768px) {
+  body main #form #firstrow #time div:nth-of-type(1) {
+    justify-content: start;
+    width: 30%;
+  }
+}
+body main #form #firstrow #time div:nth-of-type(2) {
+  width: 60%;
+  height: 100%;
+}
+@media screen and (max-width: 768px) {
+  body main #form #firstrow #time div:nth-of-type(2) {
+    width: 70%;
+  }
+}
+body main #form #firstrow #time div:nth-of-type(2) input {
+  width: 100%;
+  height: 100%;
+  outline: none;
+  border: 1px solid rgb(150, 150, 150);
+  border-radius: 5px;
+}
+body main #form .secondrow {
+  width: 100%;
+  display: flex;
+  justify-content: start;
+  align-items: start;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+body main #form .secondrow #right_sec {
+  display: flex;
+  justify-content: start;
+  align-items: start;
+  flex-direction: column;
+  width: 50%;
+  height: 100%;
+  padding-left: 10px;
+}
+@media screen and (max-width: 1010px) {
+  body main #form .secondrow #right_sec {
+    width: 100%;
+    padding-left: 0px;
+  }
+}
+body main #form .secondrow #right_sec #setup {
+  width: 100%;
+  height: 40%;
+  display: flex;
+  justify-content: start;
+  align-items: start;
+  flex-direction: column;
+}
+body main #form .secondrow #right_sec #setup div:nth-of-type(1) {
+  width: 100%;
+  height: 40%;
+  display: flex;
+  justify-content: center;
+  align-items: start;
+}
+body main #form .secondrow #right_sec #setup div:nth-of-type(1) span {
+  display: flex;
+  width: 100%;
+}
+body main #form .secondrow #right_sec #setup div:nth-of-type(2) {
+  width: 100%;
+  height: 50%;
+}
+body main #form .secondrow #right_sec #setup div:nth-of-type(2) textarea {
+  width: 100%;
+  height: 100%;
+  vertical-align: top;
+  align-self: flex-start;
+  resize: none;
+  border-radius: 5px;
+  outline: none;
+  border: 1px solid rgb(150, 150, 150);
+  border-radius: 5px;
+}
+body main #form .secondrow #right_sec #confirms {
+  width: 100%;
+  display: flex;
+  justify-content: start;
+  align-items: start;
+  flex-direction: column;
+}
+body main #form .secondrow #right_sec #confirms > div:nth-of-type(1) {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: start;
+}
+body main #form .secondrow #right_sec #confirms > div:nth-of-type(1) span {
+  display: flex;
+  width: 100%;
+}
+body main #form .secondrow #right_sec #confirms > div:nth-of-type(2) {
+  width: 100%;
+}
+body main #form .secondrow #right_sec #confirms > div:nth-of-type(2) textarea {
+  width: 100%;
+  height: 100%;
+  vertical-align: top;
+  align-self: flex-start;
+  resize: none;
+  border-radius: 5px;
+  outline: none;
+  border: 1px solid rgb(150, 150, 150);
+  border-radius: 5px;
+}
+body main #form .secondrow #left_sec {
+  width: 50%;
+  height: 271px;
+  display: flex;
+  justify-content: start;
+  align-items: start;
+  flex-direction: column;
+}
+@media screen and (max-width: 1010px) {
+  body main #form .secondrow #left_sec {
+    width: 100%;
+    margin-top: 20px;
+  }
+}
+body main #form .secondrow #left_sec div {
+  width: 100%;
+  height: 20%;
+  display: flex;
+  justify-content: start;
+  align-items: start;
+}
+body main #form .secondrow #left_sec #moamele,
+body main #form .secondrow #left_sec #voroud,
+body main #form .secondrow #left_sec #stop,
+body main #form .secondrow #left_sec #result,
+body main #form .secondrow #left_sec #duration {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 5px 0px;
+  border-radius: 5px;
+}
+body main #form .secondrow #left_sec #moamele div:nth-of-type(1),
+body main #form .secondrow #left_sec #voroud div:nth-of-type(1),
+body main #form .secondrow #left_sec #stop div:nth-of-type(1),
+body main #form .secondrow #left_sec #result div:nth-of-type(1),
+body main #form .secondrow #left_sec #duration div:nth-of-type(1) {
+  width: 30%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+body main #form .secondrow #left_sec #moamele div:nth-of-type(1) span,
+body main #form .secondrow #left_sec #voroud div:nth-of-type(1) span,
+body main #form .secondrow #left_sec #stop div:nth-of-type(1) span,
+body main #form .secondrow #left_sec #result div:nth-of-type(1) span,
+body main #form .secondrow #left_sec #duration div:nth-of-type(1) span {
+  display: flex;
+  width: 100%;
+}
+@media screen and (min-width: 360px) and (max-width: 499px) {
+  body main #form .secondrow #left_sec #moamele div:nth-of-type(1),
+  body main #form .secondrow #left_sec #voroud div:nth-of-type(1),
+  body main #form .secondrow #left_sec #stop div:nth-of-type(1),
+  body main #form .secondrow #left_sec #result div:nth-of-type(1),
+  body main #form .secondrow #left_sec #duration div:nth-of-type(1) {
+    width: 40%;
+  }
+}
+body main #form .secondrow #left_sec #moamele div:nth-of-type(2),
+body main #form .secondrow #left_sec #voroud div:nth-of-type(2),
+body main #form .secondrow #left_sec #stop div:nth-of-type(2),
+body main #form .secondrow #left_sec #result div:nth-of-type(2),
+body main #form .secondrow #left_sec #duration div:nth-of-type(2) {
+  width: 70%;
+  height: 100%;
+}
+body main #form .secondrow #left_sec #moamele div:nth-of-type(2) input,
+body main #form .secondrow #left_sec #voroud div:nth-of-type(2) input,
+body main #form .secondrow #left_sec #stop div:nth-of-type(2) input,
+body main #form .secondrow #left_sec #result div:nth-of-type(2) input,
+body main #form .secondrow #left_sec #duration div:nth-of-type(2) input {
+  width: 100%;
+  height: 100%;
+  outline: none;
+  border: 1px solid rgb(150, 150, 150);
+  border-radius: 5px;
+}
+@media screen and (min-width: 360px) and (max-width: 499px) {
+  body main #form .secondrow #left_sec #moamele div:nth-of-type(2),
+  body main #form .secondrow #left_sec #voroud div:nth-of-type(2),
+  body main #form .secondrow #left_sec #stop div:nth-of-type(2),
+  body main #form .secondrow #left_sec #result div:nth-of-type(2),
+  body main #form .secondrow #left_sec #duration div:nth-of-type(2) {
+    width: 60%;
+  }
+}
+body main #form .thirdrow {
+  width: 100%;
+  margin-top: 20px;
+  display: flex;
+  height: 460px;
+}
+@media screen and (max-width: 874px) {
+  body main #form .thirdrow {
+    flex-wrap: wrap;
+    height: auto;
+  }
+}
+body main #form .thirdrow .right,
+body main #form .thirdrow .left {
+  width: 50%;
+  height: 100%;
+  display: flex;
+  justify-content: start;
+  flex-direction: column;
+  border: 1px solid rgb(150, 150, 150);
+  border-radius: 5px;
+}
+@media screen and (max-width: 874px) {
+  body main #form .thirdrow .right,
+  body main #form .thirdrow .left {
+    width: 100%;
+  }
+}
+body main #form .thirdrow .right {
+  margin-left: 10px;
+}
+@media screen and (max-width: 874px) {
+  body main #form .thirdrow .right {
+    margin-left: 0px;
+  }
+}
+body main #form .thirdrow .right span {
+  display: flex;
+  width: 100%;
+}
+body main #form .thirdrow .right .before {
+  margin-top: 20px;
+  margin-right: 10px;
+}
+body main #form .thirdrow .right .emoji {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0px 20px;
+  gap: 10px;
+}
+@media screen and (max-width: 874px) {
+  body main #form .thirdrow .right .emoji {
+    justify-content: space-evenly;
+    gap: 0px;
+    padding: 0px;
+  }
+}
+body main #form .thirdrow .right .emoji span {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: 0.2s;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+}
+body main #form .thirdrow .right .physical {
+  width: 100%;
+  padding: 10px;
+}
+body main #form .thirdrow .right .physical #input11 {
+  width: 100%;
+  height: 100px;
+  vertical-align: top;
+  align-self: flex-start;
+  resize: none;
+  border-radius: 5px;
+  outline: none;
+  border: 1px solid rgb(150, 150, 150);
+  border-radius: 5px;
+}
+@media screen and (max-width: 874px) {
+  body main #form .thirdrow .left {
+    margin-top: 20px;
+  }
+}
+body main #form .thirdrow .left div {
+  width: 100%;
+}
+body main #form .thirdrow .left #schematic,
+body main #form .thirdrow .left #description {
+  width: 100%;
+  height: 50%;
+  padding: 10px;
+  padding-top: 0px;
+}
+body main #form .thirdrow .left #schematic textarea,
+body main #form .thirdrow .left #description textarea {
+  width: 100%;
+  height: 100%;
+  vertical-align: top;
+  align-self: flex-start;
+  resize: none;
+  border-radius: 5px;
+  outline: none;
+  border: 1px solid rgb(150, 150, 150);
+  border-radius: 5px;
+}
+body main #form .thirdrow .left #schematic {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+body main #form .thirdrow .left #schematic > div:nth-of-type(1) {
+  width: 100%;
+  height: 20%;
+}
+body main #form .thirdrow .left #schematic div:nth-of-type(2) {
+  width: 100%;
+  height: 80%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+body main #form .thirdrow .left #schematic div:nth-of-type(2) div {
+  min-width: 100px;
+  min-height: 150px;
+  border: 1px solid rgb(150, 150, 150);
+  border-radius: 5px;
+  cursor: pointer;
+}
+@media screen and (min-width: 360px) and (max-width: 499px) {
+  body main #form .thirdrow .left #schematic div:nth-of-type(2) div {
+    min-height: 100px;
+  }
+}
+body main #form .thirdrow .left #schematic div:nth-of-type(2) div img {
+  width: 100%;
+  height: 100%;
+  -o-object-fit: contain;
+     object-fit: contain;
+  -o-object-position: center;
+     object-position: center;
+}
+body main #form .thirdrow .left #schematic div:nth-of-type(2) div .upload {
+  margin-top: 5px;
+  position: absolute;
+  top: 100%;
+  border-radius: 5px;
+  padding: 0px 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid rgb(150, 150, 150);
+  cursor: pointer;
+}
+body main #form .thirdrow .left #schematic div:nth-of-type(2) div .upload:hover {
+  background-color: #5d86ff;
+  transition: 0.4s;
+  color: white;
+}
+body main #form .thirdrow .left #schematic div:nth-of-type(2) div #uploadImage1,
+body main #form .thirdrow .left #schematic div:nth-of-type(2) div #uploadImage2 {
+  opacity: 0;
+  z-index: -100;
+}
+body main #form .thirdrow .left #schematic div:nth-of-type(2) div:nth-of-type(1) {
+  width: 50%;
+  height: 100%;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+body main #form .thirdrow .left #schematic div:nth-of-type(2) div:nth-of-type(2) {
+  width: 50%;
+  height: 100%;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+body main #form .thirdrow .left #description {
+  margin-top: 50px;
+}
+body main #form .thirdrow .left #description div:nth-of-type(1) {
+  width: 100%;
+  height: 20%;
+}
+body main #form .thirdrow .left #description div:nth-of-type(2) {
+  width: 100%;
+  height: 80%;
+}
+body main #form .thirdrow .left #description div:nth-of-type(2) textarea {
+  width: 100%;
+  height: 100%;
+  outline: none;
+  border: 1px solid rgb(150, 150, 150);
+  border-radius: 5px;
+}
+body main #form #submit {
+  width: 100%;
+  height: 50px;
+  border-radius: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 2px solid rgb(39, 90, 243);
+  background-color: #5d86ff;
+  margin-top: 20px;
+  margin-bottom: 20px;
+  color: white;
+  font-size: 30px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+body main #form #submit:active {
+  scale: 0.99;
+}
+body main #checklist {
+  display: flex;
+  border: 1px solid rgb(150, 150, 150);
+  border-radius: 10px;
+  flex-wrap: wrap;
+}
+body main #checklist .align1,
+body main #checklist .align2 {
+  width: 50%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+@media screen and (min-width: 360px) and (max-width: 499px) {
+  body main #checklist .align1,
+  body main #checklist .align2 {
+    width: 100%;
+    gap: 0px;
+    flex-wrap: nowrap;
+  }
+}
+@media screen and (max-width: 520px) {
+  body main #checklist .align1 > div > label,
+  body main #checklist .align2 > div > label {
+    font-size: 18px;
+  }
+}
+@media screen and (min-width: 1150px) and (max-width: 1250px) {
+  body main #checklist .align1 > div > label,
+  body main #checklist .align2 > div > label {
+    font-size: 15px;
+  }
+}
+@media screen and (min-width: 1400px) and (max-width: 1500px) {
+  body main #checklist .align1 > div > label,
+  body main #checklist .align2 > div > label {
+    font-size: 16px;
+  }
+}
+body main #checklist .align1 div,
+body main #checklist .align2 div {
+  width: 100%;
+}
+body main #checklist .align2 {
+  padding-left: 10px;
+}
+body main #checklist .align2 div {
+  display: flex;
+  justify-content: end;
+  align-items: center;
+}
+@media screen and (min-width: 360px) and (max-width: 499px) {
+  body main #checklist .align2 div {
+    justify-content: start;
+    align-items: start;
+  }
+}
+@media screen and (min-width: 360px) and (max-width: 499px) {
+  body main #checklist .align2 div label {
+    padding-right: 10px;
+  }
+}
+body main #checklist > div {
+  width: 50%;
+  padding: 5px;
+}
+body main #checklist > div:nth-of-type(1) {
+  padding-right: 10px;
+}
+body main #checklist > div:nth-of-type(3) {
+  padding-right: 10px;
+}
+body main #checklist > div:nth-of-type(2) {
+  padding-right: 25px;
+}
+@media screen and (min-width: 360px) and (max-width: 499px) {
+  body main #checklist > div:nth-of-type(2) {
+    padding-right: 0px;
+  }
+}
+body main #checklist > div:nth-of-type(4) {
+  padding-right: 25px;
+}
+@media screen and (min-width: 360px) and (max-width: 499px) {
+  body main #checklist > div:nth-of-type(4) {
+    padding-right: 10px;
+  }
+}
+body main #checklist > div input[type=checkbox] {
+  width: 20px;
+  height: 20px;
+  transform: translateY(3px);
+  cursor: pointer;
+}
+body main select {
+  width: 90px;
+  height: 40px;
+  border-radius: 5px;
+  border-color: rgb(150, 150, 150);
+  font-size: 11px;
+  outline: none;
+  cursor: pointer;
+}
+body main .img-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+body main .img-overlay img {
+  max-width: 90%;
+  max-height: 90%;
+  border: 4px solid white;
+  border-radius: 8px;
+  transform: scale(0.5);
+  transition: transform 0.3s ease;
+}
+body main .img-overlay.show {
+  opacity: 1;
+}
+body main .img-overlay.show img {
+  transform: scale(1);
+}
+body main #input5 {
+  display: none;
+}
+body .init-back {
+  width: 100%;
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  -webkit-backdrop-filter: blur(5px);
+          backdrop-filter: blur(5px);
+  background-color: rgba(255, 255, 255, 0.75);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: -100;
+  opacity: 0;
+  transition: all 0.35s ease;
+}
+body .init-back.active {
+  z-index: 9999;
+  opacity: 1;
+}
+body .init-popup {
+  width: 90%;
+  max-width: 360px;
+  padding: 18px;
+  border-radius: 12px;
+  background: #fff;
+  border: 2px solid #2DC379;
+  transform: translateY(-80px);
+  opacity: 0;
+  transition: transform 0.35s ease, opacity 0.35s ease;
+}
+body .init-back.active .init-popup {
+  transform: translateY(0);
+  opacity: 1;
+}
+body .init-popup input {
+  width: 100%;
+  padding: 8px 10px;
+  margin-top: 10px;
+  margin-bottom: 6px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+body .init-popup button {
+  width: 100%;
+  padding: 10px;
+  margin-top: 8px;
+  border-radius: 8px;
+  background: #2dc379;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+}
+body ul {
+  width: 400px;
+  position: absolute;
+  top: 0;
+  right: 0;
+  transition: 0.4s;
+  z-index: 2000;
+}
+@media screen and (min-width: 360px) and (max-width: 499px) {
+  body ul {
+    width: 300px;
+  }
+}
+body li {
+  width: 100%;
+  height: 80px;
+  list-style-type: none;
+  opacity: 0;
+  transform: translateX(100%);
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-start;
+  background-color: rgba(255, 255, 255, 0.484);
+  border: 1px solid rgba(166, 166, 166, 0.466);
+  border-radius: 5px;
+  margin: 10px;
+  overflow: hidden;
+  box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.074);
+  -webkit-backdrop-filter: blur(4px);
+          backdrop-filter: blur(4px);
+}
+body .vision {
+  animation: visionalise ease 3.4s forwards;
+}
+@keyframes visionalise {
+  10% {
+    opacity: 1;
+    transform: translateX(-60px);
+  }
+  20% {
+    transform: translateX(-20px);
+  }
+  85% {
+    transform: translateX(-20px);
+  }
+  90% {
+    transform: translateX(-60px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(100%);
+  }
+}
+body .success > div:nth-of-type(1) {
+  width: 12px;
+  background-color: rgb(16, 187, 4);
+  height: 100%;
+}
+body .success > div:nth-of-type(2) {
+  width: 50px;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+body .success > div:nth-of-type(2) > i {
+  color: rgb(16, 187, 4);
+  font-size: 25px;
+}
+body .success > div:nth-of-type(3) {
+  width: 300px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  line-height: 20px;
+  line-height: 30px;
+}
+body .success > div:nth-of-type(3) > span:nth-of-type(1) {
+  display: flex;
+  font-weight: bold;
+}
+body .success > div:nth-of-type(4) {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  width: 38px;
+  height: 20%;
+  margin-top: 10px;
+}
+body .error > div:nth-of-type(1) {
+  width: 12px;
+  background-color: rgb(254, 80, 80);
+  height: 100%;
+}
+body .error > div:nth-of-type(2) {
+  width: 50px;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+body .error > div:nth-of-type(2) > i {
+  color: rgb(254, 80, 80);
+  font-size: 25px;
+}
+body .error > div:nth-of-type(3) {
+  width: 300px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  line-height: 20px;
+  line-height: 30px;
+}
+body .error > div:nth-of-type(3) > span:nth-of-type(1) {
+  display: flex;
+  font-weight: bold;
+}
+body .error > div:nth-of-type(4) {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  width: 38px;
+  height: 20%;
+  margin-top: 10px;
+}
+body .close {
+  cursor: pointer;
+  -webkit-user-select: none;
+     -moz-user-select: none;
+          user-select: none;
+}
+body .info > div:nth-of-type(1) {
+  width: 12px;
+  background-color: rgb(76, 169, 255);
+  height: 100%;
+}
+body .info > div:nth-of-type(2) {
+  width: 50px;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+body .info > div:nth-of-type(2) > i {
+  color: rgb(76, 169, 255);
+  font-size: 25px;
+}
+body .info > div:nth-of-type(3) {
+  width: 300px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  line-height: 20px;
+  line-height: 30px;
+}
+body .info > div:nth-of-type(3) > span:nth-of-type(1) {
+  display: flex;
+  font-weight: bold;
+}
+body .info > div:nth-of-type(4) {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  width: 38px;
+  height: 20%;
+  margin-top: 10px;
+}
+body .warning > div:nth-of-type(1) {
+  width: 12px;
+  background-color: rgb(255, 208, 80);
+  height: 100%;
+}
+body .warning > div:nth-of-type(2) {
+  width: 50px;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+body .warning > div:nth-of-type(2) > i {
+  color: rgb(255, 208, 80);
+  font-size: 25px;
+}
+body .warning > div:nth-of-type(3) {
+  width: 300px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  line-height: 20px;
+  line-height: 30px;
+}
+body .warning > div:nth-of-type(3) > span:nth-of-type(1) {
+  display: flex;
+  font-weight: bold;
+}
+body .warning > div:nth-of-type(4) {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  width: 38px;
+  height: 20%;
+  margin-top: 10px;
+}
+
+.bi-moon {
+  font-size: 25px;
+  color: #297edf;
+  transition: 0.4s;
+  opacity: 1;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.bi-moon-fill {
+  font-size: 25px;
+  opacity: 0;
+  color: #297edf;
+  transition: 0.4s;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+#toggleDarkMode {
+  background-color: transparent;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: absolute;
+  top: 330px;
+  right: 350px;
+}
+@media screen and (min-width: 360px) and (max-width: 384px) {
+  #toggleDarkMode {
+    right: 230px;
+  }
+}
+@media screen and (min-width: 384px) and (max-width: 499px) {
+  #toggleDarkMode {
+    right: 250px;
+  }
+}
+
+/* === Dark mode === */
+body.dark-mode {
+  background-color: #0D1117 !important;
+  color: #E6EDF3 !important;
+}
+
+/* box ها */
+body.dark-mode #form,
+body.dark-mode main {
+  background: #161B22 !important;
+  color: #E6EDF3 !important;
+  border-color: #262c3a !important;
+}
+
+/* ورودی‌ها */
+body.dark-mode input,
+body.dark-mode textarea,
+body.dark-mode select {
+  background: #1A1F2B !important;
+  border: 1px solid #262c3a !important;
+  color: #E6EDF3 !important;
+  border-color: #262c3a !important;
+}
+
+body.dark-mode .message {
+  background-color: rgba(13, 17, 23, 0) !important;
+  color: #E6EDF3 !important;
+  border-color: #4fac73 !important;
+}
+body.dark-mode .message span {
+  color: #4fac73 !important;
+}
+
+body.dark-mode #logs {
+  background: #161B22 !important;
+  color: #E6EDF3 !important;
+  border-color: #262c3a !important;
+}
+
+body.dark-mode #setting {
+  background: rgba(15, 19, 23, 0.5882352941) !important;
+}
+body.dark-mode #setting #box {
+  background: rgba(22, 27, 34, 0.4666666667) !important;
+  backdrop-filter: blur(5px) url(#liquid-glass) saturate(180%);
+  -webkit-backdrop-filter: blur(8px) saturate(180%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2), 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* کارت‌ها */
+body.dark-mode .items {
+  background: #1c202b !important;
+  border: 1px solid #262c3a !important;
+  color: #E6EDF3 !important;
+}
+body.dark-mode .items:hover {
+  box-shadow: 0px 0px 20px rgba(197, 172, 255, 0.14) !important;
+}
+
+body.dark-mode header {
+  background: #161b22 !important;
+  border-color: #262c3a !important;
+}
+
+body.dark-mode .upload {
+  border-color: #262c3a !important;
+}
+
+body.dark-mode #checklist {
+  border-color: #262c3a !important;
+}
+
+body.dark-mode .right {
+  border-color: #262c3a !important;
+}
+
+body.dark-mode .left {
+  border-color: #262c3a !important;
+}
+
+body.dark-mode #schematic > div:nth-of-type(2) div {
+  border-color: #262c3a !important;
+}
+
+/* اوورلی */
+body.dark-mode .overlay {
+  background: rgba(0, 0, 0, 0.6) !important;
+}
+
+/* toast */
+body.dark-mode ul#list li {
+  background: rgba(22, 27, 34, 0.337254902) !important;
+  border: 1px solid #333 !important;
+  color: #E6EDF3 !important;
+  backdrop-filter: blur(5px) url(#liquid-glass) saturate(180%);
+  -webkit-backdrop-filter: blur(8px) saturate(180%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2), 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* آیکون‌های دکمه دارک مود */
+#toggleDarkMode .bi-moon,
+#toggleDarkMode .bi-moon-fill {
+  transition: opacity 0.3s;
+}
+
+body:not(.dark-mode) #toggleDarkMode .bi-moon {
+  opacity: 1;
+}
+
+body:not(.dark-mode) #toggleDarkMode .bi-moon-fill {
+  opacity: 0;
+}
+
+body.dark-mode #toggleDarkMode .bi-moon {
+  opacity: 0;
+}
+
+body.dark-mode #toggleDarkMode .bi-moon-fill {
+  opacity: 1;
+}
+
+#checklist label {
+  color: inherit;
+  transition: color 0.25s ease !important;
+}
+
+body.dark-mode #checklist label {
+  color: #E6EDF3 !important;
+}
+
+.liquid-toast {
+  position: relative;
+  backdrop-filter: blur(4px) url(#liquid-glass) saturate(180%);
+  -webkit-backdrop-filter: blur(4px) saturate(180%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2), 0 4px 12px rgba(0, 0, 0, 0.3);
+}/*# sourceMappingURL=style.css.map */
